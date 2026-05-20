@@ -13,4 +13,3 @@ class UsuarioSerializer(serializers.ModelSerializer):
         elif not validar_numero(data['telefone']):
             raise serializers.ValidationError({'telefone':'O telefone informado é inválido. Use o formato: 34 99999-9999.'})
         return data
-    

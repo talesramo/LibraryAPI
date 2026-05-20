@@ -20,7 +20,7 @@ class Livro(models.Model):
     isbn = models.CharField(max_length=13, blank=False, null=False, unique= True)
     categoria = models.CharField(max_length=2, choices=CATEGORIA, default='##')
     ano_publicacao = models.DateField(blank=False, null=False)
-    quantidade_estoque = models.CharField(max_length=3, blank=False, null=False)
+    quantidade_estoque = models.IntegerField(default=0)
 
     def __str__(self):
         return self.isbn
