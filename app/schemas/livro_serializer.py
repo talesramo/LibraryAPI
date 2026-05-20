@@ -9,7 +9,7 @@ class LivroSerializer(serializers.ModelSerializer):
     
     def validate(self,data):
 
-        if not valdiar_isbn(data['isbn']):
+        if not validar_isbn(data['isbn']):
             raise serializers.ValidationError({'ISBN':'O ISBN informado é inválido. Verifique os dados e tente novamente'})
 
         return data
