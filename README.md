@@ -1,8 +1,9 @@
 # LibraryAPI
-API REST para gerenciamento de biblioteca, desenvolvida com *Django REST Framework*. 
+API REST para gerenciamento de biblioteca, desenvolvida com **Django REST Framework**.  
 Permite o cadastro de usuários e livros, controle de empréstimos e geração de relatórios.
+--
 
-# Tecnologias
+## Tecnologias
 
 - Python 3.10+
 - Django 6.0
@@ -12,64 +13,67 @@ Permite o cadastro de usuários e livros, controle de empréstimos e geração d
 - validate-docbr
 - python-dotenv
 
+---
 
-# Instalação e execução
+## Instalação e execução
 
-# 1. Clone o repositório
+### 1. Clone o repositório
 
-bash
+```bash
 git clone https://github.com/seu-usuario/LibraryAPI.git
 cd LibraryAPI
+```
 
-# 2. Crie e ative o ambiente virtual
+### 2. Crie e ative o ambiente virtual
 
-bash
+```bash
 python -m venv venv
 
 # Windows
 venv\Scripts\activate
 
-# 3. Instale as dependências
+### 3. Instale as dependências
 
-bash
+```bash
 pip install -r requirements.txt
+```
 
-
-# 4. Configure as variáveis de ambiente
+### 4. Configure as variáveis de ambiente
 
 Crie um arquivo `.env` na raiz do projeto com base no exemplo abaixo:
 
-env
+```env
 SECRET_KEY=sua-chave-secreta-aqui
+```
 
-# 5. Execute as migrations
+### 5. Execute as migrations
 
-bash
+```bash
 python manage.py migrate
+```
 
+### 6. Inicie o servidor
 
-# 6. Inicie o servidor
-
-bash
+```bash
 python manage.py runserver
+```
 
-# Endpoints
+## Endpoints
 
-# Usuários — /usuario/
+### Usuários — `/usuario/`
 
 | Método | Endpoint | Descrição |
-
+|--------|----------|-----------|
 | GET | `/usuario/` | Lista de usuários |
 | POST | `/usuario/` | Cadastra um novo usuário |
 | GET | `/usuario/{id}/` | Busca usuário por ID |
 | PATCH | `/usuario/{id}/` | Atualiza dados do usuário |
 | DELETE | `/usuario/{id}/` | Remove usuário (somente sem empréstimo ativo) |
 
-Filtros disponíveis: id, email
+Filtros disponíveis: `?id=` `?email=`
 
-*Exemplo de body (POST):*
-
-json
+**Exemplo de body (POST):**
+```json
 {
   "nome": "Tales Silva",
   "email": "tales@email.com",
@@ -77,22 +81,24 @@ json
   "telefone": "85 99999-9999",
   "data_nascimento": "2000-01-15"
 }
+```
 
+---
 
-# Livros — `/livro/`
+### Livros — `/livro/`
 
 | Método | Endpoint | Descrição |
-
+|--------|----------|-----------|
 | GET | `/livro/` | Lista todos os livros |
 | POST | `/livro/` | Cadastra um novo livro |
 | GET | `/livro/{id}/` | Busca livro por ID |
 | PATCH | `/livro/{id}/` | Atualiza dados do livro |
 | DELETE | `/livro/{id}/` | Remove livro (somente se não estiver emprestado) |
 
-Filtros disponíveis: id, isbn
+Filtros disponíveis: `?id=` `?isbn=`
 
-*Exemplo de body (POST):*
-json
+**Exemplo de body (POST):**
+```json
 {
   "titulo": "O Senhor dos Anéis",
   "autor": "J.R.R. Tolkien",
@@ -101,12 +107,12 @@ json
   "ano_publicacao": "1954-07-29",
   "quantidade_estoque": 3
 }
+```
 
-
-*Categorias disponíveis:*
+**Categorias disponíveis:**
 
 | Código | Categoria |
-
+|--------|-----------|
 | `##` | Não Identificado |
 | `Ro` | Romance |
 | `Po` | Poesia |
@@ -119,7 +125,7 @@ json
 
 ---
 
-# Empréstimos — emprestimo/
+### Empréstimos — `/emprestimo/`
 
 | Método | Endpoint | Descrição |
 |--------|----------|-----------|
@@ -132,33 +138,34 @@ json
 | GET | `/emprestimo/historico/?usuario_id={id}` | Histórico de empréstimos de um usuário |
 
 **Exemplo de body (POST):**
-json
+```json
 {
   "usuario": 1,
   "livro": 2
 }
+```
 
-
-*Regras de negócio:*
+**Regras de negócio:**
 - Um livro emprestado não pode ser solicitado por outro usuário até ser devolvido
 - Ao emprestar, o estoque é decrementado; ao devolver, é incrementado
 - O prazo padrão de devolução é de 30 dias
 
+---
 
-# Relatórios — /relatorio/
+### Relatórios — `/relatorio/`
 
 | Método | Endpoint | Descrição |
+|--------|----------|-----------|
+| GET | `/relatorio/` | Retorna os 3 relatórios consolidados |
 
-| GET | /relatorio/ | Retorna os 3 relatórios consolidados |
-
-*Resposta:*
-json
+**Resposta:**
+```json
 {
   "top_livros": [...],
   "usuarios_atrasados": [...],
   "emprestimos_por_mes": [...]
 }
-
+```
 
 - `top_livros` — top 5 livros mais emprestados
 - `usuarios_atrasados` — usuários com empréstimos em atraso
@@ -166,7 +173,7 @@ json
 
 ---
 
-# Tratamento de erros
+## Tratamento de erros
 
 | Status | Situação |
 |--------|----------|
@@ -177,8 +184,9 @@ json
 
 ---
 
-# Estrutura do projeto
+## Estrutura do projeto
 
+```
 LibraryAPI/
 ├── app/
 │   ├── models/
@@ -209,3 +217,4 @@ LibraryAPI/
 ├── manage.py
 ├── requirements.txt
 └── .env
+```
