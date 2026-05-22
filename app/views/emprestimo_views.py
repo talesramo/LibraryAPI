@@ -18,6 +18,7 @@ class EmprestimoView(viewsets.ModelViewSet):
         serializer = EmprestimoSerializer(emprestimo)
         return Response(serializer.data, status=status.HTTP_201_CREATED)
     
+    
     def destroy(self, request, pk=None):
         emprestimo = self.get_object()
 

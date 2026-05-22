@@ -1,3 +1,4 @@
 
 def validar_isbn(numero_isbn):
-    return len(numero_isbn) == 13 and numero_isbn.isnumeric()
+    isbn = numero_isbn.replace("-", "").replace(" ", "")
+    return len(isbn) == 13 and isbn.isnumeric()

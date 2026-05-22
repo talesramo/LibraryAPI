@@ -7,18 +7,17 @@ def realizar_emprestimo(usuario_id, livro_id):
 
     try:
         usuario = Usuario.objects.get(id=usuario_id)
-        livro = Livro.objects.get(id=livro_id)
     except Usuario.DoesNotExist:
         raise ValidationError({'usuario': 'Verifique se o Usuario existe.'})
     
     try:
-        livro = Livro.objects.get(id=livro_id)
+        livro = Livro.objects.get(id=livro_id,)
     except Livro.DoesNotExist:
         raise ValidationError({'livro': 'Verifique se o Livro existe.'})
     
-    existe_emprestimo = Emprestimo.objects.filter(usuario=usuario, livro=livro).exists()
+    existe_emprestimo = Emprestimo.objects.filter(usuario=usuario, livro=livro, devolvido=False).exists()
     if existe_emprestimo:
-        raise ValidationError({'emprestimo': f'O livro {livro.titulo} está com o emprstimo ativo'})
+        raise ValidationError({'emprestimo': f'O livro {livro.titulo} está com o empréstimo ativo'})
 
     if int(livro.quantidade_estoque) <= 0:
         raise ValidationError({'livro': f'O livro "{livro.titulo}" não está disponível no estoque.'})
